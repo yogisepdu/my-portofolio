@@ -2,16 +2,16 @@ import Image from "next/image";
 
 export default function Services() {
   const items = [
-    { title: "React Js", icon: "/icons/react.svg" },
-    { title: "Next Js", icon: "/icons/nextjs.svg" },
-    { title: "Tailwind CSS", icon: "/icons/tailwind.svg" },
-    { title: "Framework Laravel", icon: "/icons/laravel.svg" },
-    { title: "CodeIgniter", icon: "/icons/codeigniter.svg" },
-    { title: "API Development", icon: "/icons/api.svg" },
-    { title: "SQL Database", icon: "/icons/sql.svg" },
-    { title: "Python", icon: "/icons/python.svg" },
-    { title: "Git Version Control", icon: "/icons/git.svg" },
-    { title: "VS Code", icon: "/icons/vscode.svg" },
+    { title: "React Js", icon: "./icons/react.svg" },
+    { title: "Next Js", icon: "./icons/nextjs.svg" },
+    { title: "Tailwind CSS", icon: "./icons/tailwind.svg" },
+    { title: "Framework Laravel", icon: "./icons/laravel.svg" },
+    { title: "CodeIgniter", icon: "./icons/codeigniter.svg" },
+    { title: "API Development", icon: "./icons/api.svg" },
+    { title: "SQL Database", icon: "./icons/sql.svg" },
+    { title: "Python", icon: "./icons/python.svg" },
+    { title: "Git Version Control", icon: "./icons/git.svg" },
+    { title: "VS Code", icon: "./icons/vscode.svg" },
   ];
 
   return (
