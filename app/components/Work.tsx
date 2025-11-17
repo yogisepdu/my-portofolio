@@ -6,52 +6,52 @@ import Image from "next/image";
 export default function Work() {
   const projects = [
     {
-      img: "./work-1.jpg",
+      img: "/work-1.jpg",
       title: "Sistem Deteksi Penyakit Pada Daun Kelapa Sawit",
       cat: "Membangun antarmuka web responsif dengan fitur unggah gambar, menampilkan hasil prediksi berbasis AI, serta membuat RESTful API Laravel yang berkomunikasi dengan model Machine Learning pada HuggingFace. Sistem ini memungkinkan pengguna mendapatkan diagnosa penyakit pada daun kelapa sawit secara cepat dan akurat. Integrasi dilakukan end-to-end, mulai dari frontend, backend, hingga model AI.",
       github:
         "https://github.com/wahyureinaldyxo/Sistem-Deteksi-Penyakit-dan-kelainan-pada-Daun-Pohon-Kelapa-Sawit",
     },
     {
-      img: "./work-2.jpg",
+      img: "/work-2.jpg",
       title:
         "Sistem Informasi Rekognisi Pembelajaran Lampau Berbasis Website Politeknik Kampar",
       cat: "Pembuatan sistem pendaftaran mahasiswa baru jalur RPL menggunakan Laravel dengan fitur pemrosesan dokumen, validasi berkas, panel admin, dan sistem informasi peserta. Sistem ini mempermudah proses rekognisi pembelajaran lampau sesuai standar Politeknik Kampar.",
       github: "https://github.com/yogisepdu/SI-RPL",
     },
     {
-      img: "./work-3.jpg",
+      img: "/work-3.jpg",
       title: "Pembuatan Ular Tangga Sehat",
       cat: "Game edukasi interaktif berbasis Android menggunakan Unity. Dikembangkan dengan asset custom, board system, dan sistem dadu digital. Fokus pada edukasi kesehatan dengan mekanik permainan yang mudah dipahami.",
       github:
         "https://github.com/your-repo-3https://github.com/yogisepdu/Ular-Tangga-Sehat",
     },
     {
-      img: "./work-4.jpg",
+      img: "/work-4.jpg",
       title: "Game Tetris Polkam",
       cat: "Game Tetris dengan tema Politeknik Kampar yang dibangun menggunakan Unity Engine. Menggunakan sistem grid, collision detection custom, serta efek visual sederhana agar permainan terasa menarik.",
       github: "https://www.youtube.com/watch?v=kLiqdXGYYfk",
     },
     {
-      img: "./work-6.jpg",
+      img: "/work-6.jpg",
       title: "E-Learning Kampus API",
       cat: "REST API menggunakan Laravel 12 + Sanctum untuk sistem e-learning kampus, menyediakan endpoint mahasiswa, dosen, mata kuliah, forum diskusi, pengumpulan tugas, dan laporan akademik. Dirancang modular, aman, dan scalable.",
       github: "https://github.com/yogisepdu/e-learning-api",
     },
     {
-      img: "./work-6.jpg",
+      img: "/work-6.jpg",
       title: "HTTP API Go - Classes & Tasks",
       cat: "REST API sederhana berbasis Golang menggunakan net/http untuk mengelola data kelas dan tugas. Menggunakan in-memory storage dan struktur CRUD yang clean & optimal. Cocok sebagai fondasi microservice berbasis Go.",
       github: "https://github.com/yogisepdu/go-api",
     },
     {
-      img: "./work-7.png",
+      img: "/work-7.png",
       title: "MAP-PERSONIL PTPN 4",
       cat: "Aplikasi full-stack berbasis Laravel 12 untuk mengelola data seluruh karyawan PTPN 4 Regional 3. Menggunakan Filament sebagai admin panel dan Tailwind CSS untuk antarmuka yang responsif dan modern. Fitur CRUD lengkap memudahkan pencatatan, pembaruan, dan pengelolaan data personil. Cocok dijadikan fondasi sistem manajemen karyawan berbasis web.",
       github: "https://github.com/yogisepdu/map-personil",
     },
     {
-      img: "./work-8.png",
+      img: "/work-8.png",
       title: "Platform My-Course",
       cat: "Platform e-learning berbasis Laravel 12 ini memberikan solusi lengkap untuk pengelolaan kursus online. Pengguna dapat membuat materi pembelajaran, mengatur jadwal kursus, menambahkan kuis dan penilaian, serta memantau kemajuan peserta. Website ini dirancang responsif dan mudah digunakan, memberikan pengalaman belajar yang interaktif dan efisien bagi pengajar maupun siswa.",
       github: "https://github.com/yogisepdu/my-course",

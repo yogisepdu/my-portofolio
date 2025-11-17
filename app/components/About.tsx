@@ -34,7 +34,7 @@ export default function About() {
           className="flex justify-center items-center"
         >
           <Image
-            src="./profile.jpg"
+            src="/profile.jpg"
             alt="About"
             width={300}
             height={300}

@@ -138,7 +138,7 @@ export default function Hero() {
     >
       <div className="mb-6 w-[150px] h-[150px] rounded-full overflow-hidden shadow-lg z-10">
         <Image
-          src="./profil.jpg"
+          src="/profil.jpg"
           width={150}
           height={150}
           alt="Profile"
