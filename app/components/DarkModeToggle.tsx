@@ -1,42 +1,69 @@
 "use client";
 
-import { useEffect, useState } from "react";
 import { Moon, Sun } from "lucide-react";
 
+import { useEffect, useSyncExternalStore } from "react";
+
+const themeEvent = "portfolio-theme-change";
+
+function subscribe(callback: () => void) {
+  window.addEventListener("storage", callback);
+
+  window.addEventListener(themeEvent, callback);
+
+  return () => {
+    window.removeEventListener("storage", callback);
+
+    window.removeEventListener(themeEvent, callback);
+  };
+}
+
+function getSnapshot() {
+  return document.documentElement.classList.contains("dark");
+}
+
+function getServerSnapshot() {
+  return false;
+}
+
 export default function DarkModeToggle() {
-  const [isDark, setIsDark] = useState(false);
-  const [mounted, setMounted] = useState(false);
+  const isDark = useSyncExternalStore(
+    subscribe,
+    getSnapshot,
+    getServerSnapshot,
+  );
 
   useEffect(() => {
-    setMounted(true);
-    const root = document.documentElement;
-    if (isDark) root.classList.add("dark");
-    else root.classList.remove("dark");
-  }, [isDark]);
+    window.dispatchEvent(new Event(themeEvent));
+  }, []);
 
-  if (!mounted) return null;
+  const toggleTheme = () => {
+    const nextDark = !document.documentElement.classList.contains("dark");
+
+    document.documentElement.classList.toggle("dark", nextDark);
+
+    localStorage.setItem("portfolio-theme", nextDark ? "dark" : "light");
+
+    window.dispatchEvent(new Event(themeEvent));
+  };
 
   return (
     <button
-      onClick={() => setIsDark(!isDark)}
-      className="
-        relative w-14 h-7 flex items-center 
-        bg-gray-300 dark:bg-gray-700 
-        rounded-full px-1 transition
-      "
+      type="button"
+      onClick={toggleTheme}
+      aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
+      className=" group relative flex h-10 w-10 items-center justify-center overflow-hidden rounded-full border border-black/10 bg-white/70 text-slate-700 shadow-sm backdrop-blur-xl transition hover:-translate-y-0.5 hover:shadow-md dark:border-white/10 dark:bg-white/5 dark:text-white "
     >
-      {/* Icon track */}
-      <Sun className="absolute left-1 text-yellow-500 w-4 h-4 opacity-90" />
-      <Moon className="absolute right-1 text-blue-300 w-4 h-4 opacity-90" />
+      <Sun
+        className={` absolute h-[18px] w-[18px] transition duration-500 ${ isDark ? "scale-0 rotate-90 opacity-0" : "scale-100 rotate-0 opacity-100" } `}
+      />
 
-      {/* Sliding ball */}
-      <div
-        className={`
-          w-6 h-6 bg-white dark:bg-gray-900 
-          rounded-full shadow 
-          transform transition-all duration-300
-          ${isDark ? "translate-x-7" : "translate-x-0"}
-        `}
+      <Moon
+        className={` absolute h-[18px] w-[18px] transition duration-500 ${ isDark ? "scale-100 rotate-0 opacity-100" : "scale-0 -rotate-90 opacity-0" } `}
+      />
+
+      <span
+        className=" absolute inset-0 -z-10 scale-0 rounded-full bg-violet-500/15 transition duration-300 group-hover:scale-100 "
       />
     </button>
   );

@@ -1,266 +1,268 @@
 "use client";
 
-import { motion, useAnimation, Variant } from "framer-motion";
-import Image from "next/image";
-import { useEffect, useState, MouseEvent } from "react";
-import { RepeatType, Easing } from "framer-motion";
+import { motion } from "framer-motion";
 
-interface Particle {
-  id: number;
-  x: number;
-  y: number;
-  delay: number;
-  scale: number;
-}
+import {
+  ArrowDown,
+  ArrowUpRight,
+  Download,
+  Mail,
+  Sparkles,
+} from "lucide-react";
+
+import Image from "next/image";
+
+const reveal = {
+  hidden: {
+    opacity: 0,
+    y: 28,
+  },
+
+  visible: (delay: number) => ({
+    opacity: 1,
+    y: 0,
+
+    transition: {
+      delay,
+      duration: 0.75,
+      ease: [0.22, 1, 0.36, 1] as const,
+    },
+  }),
+};
 
 export default function Hero() {
-  const [particles, setParticles] = useState<Particle[]>([]);
-  const [pos, setPos] = useState({ x: 0, y: 0 });
-
-  const aurora = useAnimation();
-  const pulse = useAnimation();
-  const orbit = useAnimation();
-  const wave = useAnimation();
-  const spark = useAnimation();
-  const [hovering, setHovering] = useState(false);
-
-  // CLIENT-ONLY PARTICLES
-  useEffect(() => {
-    const p: Particle[] = [];
-    for (let i = 0; i < 18; i++) {
-      p.push({
-        id: i,
-        x: (Math.random() - 0.5) * 130,
-        y: (Math.random() - 0.5) * 130,
-        delay: Math.random() * 1.5,
-        scale: 0.4 + Math.random(),
-      });
-    }
-    setParticles(p);
-  }, []);
-
-  // FIX: FORCE INITIAL STATE AFTER MOUNT
-  useEffect(() => {
-    if (particles.length > 0) {
-      aurora.start("initial");
-      pulse.start("initial");
-      orbit.start("initial");
-      wave.start("initial");
-      spark.start("initial");
-      setPos({ x: 60, y: 20 }); // safe centered start to avoid stuck
-    }
-  }, [particles]);
-
-  // VARIANTS (no className mutation)
-  const auroraVariants = {
-    initial: { opacity: 0, x: "-15%" },
-    animate: {
-      opacity: 0.9,
-      x: "15%",
-      transition: {
-        duration: 7,
-        repeat: Infinity,
-        repeatType: "mirror" as RepeatType,
-      },
-    },
-  };
-
-  const pulseVariants = {
-    initial: { scale: 0.7, opacity: 0 },
-    animate: {
-      scale: 1.5,
-      opacity: 0.7,
-      transition: {
-        duration: 3,
-        repeat: Infinity,
-        repeatType: "mirror" as RepeatType,
-      },
-    },
-  };
-
-  const orbitVariants = {
-    initial: { rotate: 0, opacity: 0 },
-    animate: {
-      rotate: 360,
-      opacity: 0.6,
-      transition: {
-        duration: 10,
-        repeat: Infinity,
-        ease: "linear" as Easing,
-      },
-    },
-  };
-
-  const waveVariants = {
-    initial: { opacity: 0, x: "-20%" },
-    animate: {
-      opacity: 0.9,
-      x: "20%",
-      transition: {
-        duration: 8,
-        repeat: Infinity,
-        repeatType: "mirror" as RepeatType,
-      },
-    },
-  };
-
-  const sparkleVariants = {
-    initial: { opacity: 0, scale: 0 },
-  };
-
-  const startHover = () => {
-    setHovering(true);
-    aurora.start("animate");
-    pulse.start("animate");
-    orbit.start("animate");
-    wave.start("animate");
-    spark.start("animate");
-  };
-
-  const stopHover = () => {
-    setHovering(false);
-    aurora.start("initial");
-    pulse.start("initial");
-    orbit.start("initial");
-    wave.start("initial");
-    spark.start("initial");
-  };
-
-  const handleMove = (e: MouseEvent<HTMLSpanElement>) => {
-    const rect = e.currentTarget.getBoundingClientRect();
-    setPos({ x: e.clientX - rect.left, y: e.clientY - rect.top });
-  };
-
   return (
     <section
       id="home"
-      className="relative min-h-screen flex flex-col justify-center items-center text-center px-4"
+      className=" relative flex min-h-screen items-center overflow-hidden px-4 pb-20 pt-32 sm:px-6 lg:pt-24 "
     >
-      <div className="mb-6 w-[150px] h-[150px] rounded-full overflow-hidden shadow-lg z-10">
-        <Image
-          src="/profil.jpg"
-          width={150}
-          height={150}
-          alt="Profile"
-          className="object-cover w-full h-full rounded-full"
-        />
-      </div>
+      <div aria-hidden="true" className=" soft-glow -left-40 top-20 " />
 
-      <h1 className="text-4xl md:text-6xl font-bold mb-4 z-10">
-        Hi, I'm{" "}
-        <span
-          className="relative inline-block cursor-pointer text-blue-600 dark:text-blue-400"
-          onMouseEnter={startHover}
-          onMouseLeave={stopHover}
-          onMouseMove={handleMove}
+      <div
+        aria-hidden="true"
+        className=" soft-glow -right-36 bottom-12 !bg-[radial-gradient(circle,rgba(255,79,154,0.17),transparent_66%)] "
+      />
+
+      <div className=" mx-auto grid w-full max-w-6xl items-center gap-14 lg:grid-cols-[1.1fr_0.9fr] lg:gap-10 ">
+        <div className=" relative z-10 text-center lg:text-left ">
+          <motion.div
+            variants={reveal}
+            initial="hidden"
+            animate="visible"
+            custom={2.35}
+            className=" mb-6 inline-flex items-center gap-2 rounded-full border border-emerald-500/20 bg-emerald-500/10 px-4 py-2 text-xs font-bold uppercase tracking-[0.15em] text-emerald-700 dark:text-emerald-300 "
+          >
+            <span className=" relative flex h-2 w-2 ">
+              <span className=" absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75 " />
+
+              <span className=" relative inline-flex h-2 w-2 rounded-full bg-emerald-500 " />
+            </span>
+            Available for collaboration
+          </motion.div>
+
+          <motion.p
+            variants={reveal}
+            initial="hidden"
+            animate="visible"
+            custom={2.45}
+            className=" mb-4 text-sm font-extrabold uppercase tracking-[0.25em] text-violet-600 dark:text-violet-300 "
+          >
+            Hello, I&apos;m Yogi Sepdu Dehiya
+          </motion.p>
+
+          <motion.h1
+            variants={reveal}
+            initial="hidden"
+            animate="visible"
+            custom={2.55}
+            className=" text-balance text-5xl font-black leading-[0.98] tracking-[-0.055em] sm:text-6xl lg:text-7xl "
+          >
+            I build digital experiences that feel{" "}
+            <span className="gradient-text">clear and alive.</span>
+          </motion.h1>
+
+          <motion.p
+            variants={reveal}
+            initial="hidden"
+            animate="visible"
+            custom={2.65}
+            className=" mx-auto mt-7 max-w-2xl text-base leading-8 text-slate-600 sm:text-lg lg:mx-0 dark:text-slate-300 "
+          >
+            A web developer focused on responsive interfaces, reliable backends,
+            and thoughtful interactions using Laravel, JavaScript, React, and
+            Next.js.
+          </motion.p>
+
+          <motion.div
+            variants={reveal}
+            initial="hidden"
+            animate="visible"
+            custom={2.75}
+            className=" mt-9 flex flex-col justify-center gap-3 sm:flex-row lg:justify-start "
+          >
+            <a
+              href="#project"
+              className=" group inline-flex items-center justify-center gap-2 rounded-full bg-slate-950 px-6 py-3.5 text-sm font-bold text-white shadow-xl shadow-violet-500/15 transition hover:-translate-y-1 hover:shadow-2xl hover:shadow-violet-500/25 dark:bg-white dark:text-slate-950 "
+            >
+              Explore my work
+              <ArrowUpRight className=" h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 " />
+            </a>
+
+            <a
+              href="https://drive.google.com/file/d/1dw-XsU70qcRiUKt39wN8Dh_MTlQJkRwA/view?usp=sharing"
+              target="_blank"
+              rel="noreferrer"
+              className=" group inline-flex items-center justify-center gap-2 rounded-full border border-black/10 bg-white/60 px-6 py-3.5 text-sm font-bold text-slate-800 backdrop-blur-xl transition hover:-translate-y-1 hover:border-violet-500/30 hover:bg-white dark:border-white/10 dark:bg-white/5 dark:text-white dark:hover:bg-white/10 "
+            >
+              <Download className=" h-4 w-4 transition-transform group-hover:translate-y-0.5 " />
+              View resume
+            </a>
+          </motion.div>
+
+          <motion.div
+            variants={reveal}
+            initial="hidden"
+            animate="visible"
+            custom={2.85}
+            className=" mt-8 flex items-center justify-center gap-5 text-sm text-slate-500 lg:justify-start dark:text-slate-400 "
+          >
+            <a
+              href="mailto:yogisepdu@gmail.com"
+              className=" flex items-center gap-2 transition hover:text-violet-600 dark:hover:text-violet-300 "
+            >
+              <Mail className="h-4 w-4" />
+              yogisepdu@gmail.com
+            </a>
+          </motion.div>
+        </div>
+
+        <motion.div
+          initial={{
+            opacity: 0,
+            scale: 0.82,
+            rotate: 4,
+          }}
+          animate={{
+            opacity: 1,
+            scale: 1,
+            rotate: 0,
+          }}
+          transition={{
+            delay: 2.55,
+            duration: 1,
+            ease: [0.22, 1, 0.36, 1],
+          }}
+          className=" relative mx-auto w-full max-w-[460px] "
         >
-          Yogi Sepdu Dehiya
-          {/* 🔥 ALL BACKGROUND EFFECTS */}
-          <div className="absolute inset-0 -z-10 pointer-events-none">
-            {/* Aurora */}
-            <motion.div
-              className="absolute inset-0 rounded-full bg-gradient-to-r from-blue-600 via-purple-600 to-pink-500 blur-[70px] opacity-0"
-              variants={auroraVariants}
-              animate={aurora}
-            />
+          <div className=" absolute inset-5 rounded-[3rem] bg-gradient-to-br from-violet-500/30 via-pink-500/20 to-cyan-400/30 blur-3xl " />
 
-            {/* Glow Pulse */}
-            <motion.div
-              className="absolute inset-0 rounded-full bg-blue-400/40 blur-[100px] opacity-0"
-              variants={pulseVariants}
-              animate={pulse}
-            />
+          <motion.div
+            aria-hidden="true"
+            className=" absolute inset-[-16px] rounded-[3.4rem] border border-dashed border-violet-500/30 "
+            animate={{
+              rotate: 360,
+            }}
+            transition={{
+              duration: 26,
+              repeat: Infinity,
+              ease: "linear",
+            }}
+          />
 
-            {/* Orbit */}
-            <motion.div
-              className="absolute inset-0 rounded-full border-2 border-blue-300/40 blur-sm opacity-0"
-              variants={orbitVariants}
-              animate={orbit}
-            />
-
-            {/* Liquid Wave */}
-            <motion.div
-              className="absolute inset-0 rounded-full bg-[radial-gradient(circle_at_top,rgba(0,150,255,0.35),transparent)] blur-[90px] opacity-0"
-              variants={waveVariants}
-              animate={wave}
-            />
-
-            {/* Sparkles follow cursor */}
-            {particles.map((p) => (
-              <motion.div
-                key={p.id}
-                initial="initial"
-                animate={{
-                  opacity: [0, 1, 0],
-                  scale: [0.3, p.scale, 0.3],
-                  x: [0, p.x, 0],
-                  y: [0, p.y, 0],
-                  transition: {
-                    duration: 1.8,
-                    repeat: Infinity,
-                    ease: "easeInOut" as Easing,
-                    delay: p.delay,
-                  },
-                }}
-                className="absolute w-3 h-3 rounded-full bg-white/80 dark:bg-pink-200/80 blur-[3px]"
-                style={{
-                  left: pos.x,
-                  top: pos.y,
-                  transform: `translate(${p.x}px, ${p.y}px)`,
-                }}
+          <div className=" glass-card relative overflow-hidden rounded-[2.8rem] p-3 ">
+            <div className=" relative aspect-[4/5] overflow-hidden rounded-[2.2rem] bg-slate-200 dark:bg-slate-800 ">
+              <Image
+                src="/profil.jpg"
+                alt="Yogi Sepdu Dehiya"
+                fill
+                priority
+                sizes="(max-width: 1024px) 80vw, 420px"
+                className=" object-cover object-top transition duration-700 hover:scale-[1.03] "
               />
-            ))}
 
-            {/* Cursor Glow */}
-            <motion.div
-              className="absolute inset-0 -z-10 pointer-events-none"
-              animate={
-                hovering ? { opacity: 1, scale: 1 } : { opacity: 0, scale: 0.8 }
-              }
-              transition={{ duration: 0.35, ease: "easeOut" }}
-            ></motion.div>
+              <div className=" absolute inset-0 bg-gradient-to-t from-[#080b18]/70 via-transparent to-transparent " />
+
+              <div className=" absolute inset-x-0 bottom-0 p-6 text-white ">
+                <p className=" text-xs font-bold uppercase tracking-[0.2em] text-white/60 ">
+                  Based in Indonesia
+                </p>
+
+                <p className=" mt-2 text-xl font-bold ">
+                  Web Developer & Digital Builder
+                </p>
+              </div>
+            </div>
           </div>
-        </span>
-      </h1>
 
-      <p className="text-lg md:text-xl opacity-80 max-w-xl m-2 z-10">
-        Fresh graduate in Informatics Engineering with experience in web
-        development, skilled in Laravel, JavaScript, UI/UX, and leadership.
-      </p>
-
-      <div className="flex gap-4 mt-4 z-10">
-        <a
-          href="#contact"
-          className="relative px-6 py-3 rounded-full border overflow-hidden group bg-black text-white dark:bg-white dark:text-black dark:border-white border-black transition-all duration-300 hover:scale-[1.04]"
-        >
-          <span className="absolute inset-0 bg-gradient-to-r from-pink-500/40 via-purple-500/30 to-blue-500/40 opacity-0 group-hover:opacity-100 blur-xl transition duration-500" />
-          <span
-            className="absolute inset-0 bg-gradient-to-r from-transparent via-white/30 to-transparent translate-x-[-100%] group-hover:translate-x-[100%] transition-all duration-700"
-            style={{
-              maskImage:
-                "linear-gradient(90deg, transparent, white, transparent)",
+          <motion.div
+            className=" glass-card absolute -left-8 top-16 hidden items-center gap-3 rounded-2xl px-4 py-3 sm:flex "
+            animate={{
+              y: [0, -10, 0],
             }}
-          />
-          <span className="relative z-10 font-medium">Contact Me</span>
-        </a>
-
-        <a
-          href="https://drive.google.com/file/d/1KfxGTagkCt2RgN0rYmEi1ARQqfX5QW8v/view?usp=sharing"
-          download
-          target="_blank"
-          className="relative px-6 py-3 rounded-full border overflow-hidden group border-gray-700 dark:border-gray-300 text-gray-800 dark:text-gray-200 transition-all duration-300 hover:scale-[1.04]"
-        >
-          <span className="absolute inset-0 bg-gradient-to-r from-blue-400/30 via-purple-300/30 to-pink-300/30 opacity-0 group-hover:opacity-100 blur-xl transition duration-500" />
-          <span
-            className="absolute inset-0 bg-gradient-to-r from-transparent via-white/40 to-transparent translate-x-[-100%] group-hover:translate-x-[100%] transition-all duration-700"
-            style={{
-              maskImage:
-                "linear-gradient(90deg, transparent, white, transparent)",
+            transition={{
+              duration: 4,
+              repeat: Infinity,
+              ease: "easeInOut",
             }}
-          />
-          <span className="relative z-10 font-medium">My Resume</span>
-        </a>
+          >
+            <span className=" flex h-9 w-9 items-center justify-center rounded-xl bg-violet-500/15 text-violet-600 dark:text-violet-300 ">
+              <Sparkles className="h-4 w-4" />
+            </span>
+
+            <div>
+              <p className=" text-[10px] font-bold uppercase tracking-widest text-slate-400 ">
+                Focus
+              </p>
+
+              <p className="text-sm font-bold">Useful UI/UX</p>
+            </div>
+          </motion.div>
+
+          <motion.div
+            className=" glass-card absolute -right-5 bottom-20 hidden rounded-2xl px-5 py-3 sm:block "
+            animate={{
+              y: [0, 10, 0],
+            }}
+            transition={{
+              duration: 4.5,
+              repeat: Infinity,
+              ease: "easeInOut",
+            }}
+          >
+            <p className=" text-[10px] font-bold uppercase tracking-widest text-slate-400 ">
+              Core stack
+            </p>
+
+            <p className="mt-1 text-sm font-bold">Laravel · Next.js</p>
+          </motion.div>
+        </motion.div>
       </div>
+
+      <motion.a
+        href="#about"
+        aria-label="Scroll to about section"
+        className=" absolute bottom-7 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-2 text-[10px] font-bold uppercase tracking-[0.25em] text-slate-400 md:flex "
+        initial={{
+          opacity: 0,
+        }}
+        animate={{
+          opacity: 1,
+          y: [0, 7, 0],
+        }}
+        transition={{
+          opacity: {
+            delay: 3.1,
+          },
+
+          y: {
+            duration: 2,
+            repeat: Infinity,
+          },
+        }}
+      >
+        Scroll
+        <ArrowDown className="h-4 w-4" />
+      </motion.a>
     </section>
   );
 }
