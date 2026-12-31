@@ -3,6 +3,7 @@
 import { AnimatePresence, motion } from "framer-motion";
 
 import { useEffect, useState } from "react";
+import { useReducedMotion } from "framer-motion";
 
 const name = "YOGI SEPDU".split("");
 
@@ -12,20 +13,23 @@ const cx = (className: string) => {
 
 export default function PageLoader() {
   const [loading, setLoading] = useState(true);
+  const prefersReducedMotion = useReducedMotion();
 
   useEffect(() => {
+    if (prefersReducedMotion) return;
+
     document.body.style.overflow = "hidden";
 
     const timer = window.setTimeout(() => {
       document.body.style.overflow = "";
       setLoading(false);
-    }, 2400);
+    }, 1050);
 
     return () => {
       window.clearTimeout(timer);
       document.body.style.overflow = "";
     };
-  }, []);
+  }, [prefersReducedMotion]);
 
   const closeLoader = () => {
     document.body.style.overflow = "";
@@ -34,7 +38,7 @@ export default function PageLoader() {
 
   return (
     <AnimatePresence mode="wait">
-      {loading && (
+      {loading && !prefersReducedMotion && (
         <motion.div
           key="portfolio-intro"
           role="status"

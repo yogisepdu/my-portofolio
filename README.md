@@ -1,36 +1,41 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Portfolio project screenshots
 
-## Getting Started
+Folder ini siap ditempel ke root project Next.js kamu. Salin folder `public` ke root project (gabungkan jika folder `public` sudah ada).
 
-First, run the development server:
+## E-TimeSheet
+- `desktop-dashboard.png` — dashboard desktop
+- `desktop-timesheet.png` — halaman daftar time sheet desktop
+- `desktop-login.png` — halaman login desktop
+- `android-login.jpeg` — login Android
+- `android-history.jpeg` — riwayat time sheet Android
+- `android-timesheet-form.jpeg` — formulir time sheet Android
+- `android-dashboard.jpeg` — dashboard Android
+- `android-home.jpeg` — beranda Android
+- `android-profile.jpeg` — profil Android
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+## TunasBimbel
+- `desktop-landing.png` — landing page
+- `desktop-dashboard.png` — dashboard administrator
+- `desktop-statistics.png` — statistik dashboard
+- `desktop-platform-overview.png` — halaman pengenalan platform
+- `desktop-learning-features.png` — fitur pembelajaran
+- `desktop-faq.png` — FAQ
+- `desktop-login.png` — login administrator
+- `desktop-dashboard-detail.png` — tampilan dashboard tambahan
+- `android-login.jpeg` — login Android
+- `android-profile.jpeg` — profil/beranda akun Android
+- `android-dashboard.jpeg` — dashboard/beranda Android
+- `android-courses.jpeg` — daftar materi/pembelajaran Android
+
+## Contoh pemanggilan di Next.js
+```tsx
+<Image
+  src="/projects/e-timesheet/desktop-dashboard.png"
+  alt="E-TimeSheet dashboard"
+  width={1366}
+  height={768}
+  priority
+/>
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
-
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Semua gambar di folder ini berasal dari screenshot yang diberikan. Nama file sudah diseragamkan agar mudah dipanggil dari komponen.

@@ -89,19 +89,19 @@ export default function Experience() {
   return (
     <section id="experience" className="relative overflow-hidden">
       <div className="section-shell">
-        <Reveal className="mx-auto text-center">
+        <div className="mb-12 flex flex-col gap-4 border-b border-[var(--border)] pb-7 sm:flex-row sm:items-end sm:justify-between">
+        <Reveal>
           <span className="eyebrow">Professional journey</span>
-
-          <h2 className="section-title mx-auto">
-            Experience where{" "}
-            <span className="gradient-text">technology meets operations.</span>
+          <h2 className="section-title mt-3 max-w-3xl">
+            Experience shaped by <span className="gradient-text">curiosity and responsibility.</span>
           </h2>
-
-          <p className="section-copy mx-auto">
-            My background combines web development, IT support, administration,
-            document control, leadership, and workplace safety.
+        </Reveal>
+        <Reveal delay={0.08}>
+          <p className="max-w-sm text-sm leading-7 text-slate-500 dark:text-slate-400 sm:text-right">
+            A journey across software development, administration, leadership, and workplace safety.
           </p>
         </Reveal>
+        </div>
 
         <div ref={timelineRef} className="relative mx-auto mt-14 max-w-5xl">
           <div className="absolute bottom-0 left-[19px] top-0 w-px bg-black/10 md:left-1/2 dark:bg-white/10" />
@@ -168,7 +168,7 @@ export default function Experience() {
                   transition={{
                     duration: 0.25,
                   }}
-                  className="glass-card group rounded-3xl p-6 text-left transition-shadow hover:shadow-2xl hover:shadow-violet-500/10"
+                  className="premium-panel group rounded-[1.7rem] p-6 text-left transition-shadow hover:shadow-2xl hover:shadow-violet-500/10"
                 >
                   <div className="flex flex-wrap items-center justify-between gap-3">
                     <span className="rounded-full bg-violet-500/10 px-3 py-1.5 text-[10px] font-extrabold uppercase tracking-[0.13em] text-violet-700 dark:text-violet-300">
@@ -205,7 +205,7 @@ export default function Experience() {
           </div>
         </div>
 
-        <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {credentials.map((credential, index) => {
             const Icon = credential.icon;
 
@@ -219,7 +219,7 @@ export default function Experience() {
                   transition={{
                     duration: 0.24,
                   }}
-                  className="glass-card group h-full rounded-3xl p-5"
+                  className="premium-panel group h-full rounded-[1.6rem] p-5"
                 >
                   <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-gradient-to-br from-violet-500/15 to-pink-500/15 text-violet-600 dark:text-violet-300">
                     <Icon className="h-5 w-5 transition duration-300 group-hover:rotate-6 group-hover:scale-110" />
@@ -239,7 +239,7 @@ export default function Experience() {
         </div>
 
         <Reveal delay={0.15} className="mt-8">
-          <div className="flex flex-col items-center justify-between gap-4 rounded-3xl border border-amber-500/20 bg-amber-500/[0.07] p-5 text-center sm:flex-row sm:text-left">
+          <div className="premium-panel flex flex-col items-center justify-between gap-4 rounded-[1.7rem] p-5 text-center sm:flex-row sm:text-left">
             <div className="flex items-center gap-4">
               <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-amber-500 text-white shadow-lg shadow-amber-500/20">
                 <Award className="h-6 w-6" />

@@ -88,15 +88,15 @@ const services = [
 
 export default function Services() {
   return (
-    <section id="skills" className="relative overflow-hidden">
+    <section id="services" className="section-transition relative scroll-mt-24 overflow-hidden">
       <div className="section-shell">
         <Reveal className="mx-auto text-center">
-          <span className="eyebrow">Capabilities</span>
+          <span className="eyebrow">What I can contribute</span>
 
           <h2 className="section-title mx-auto">
             Tools are important.{" "}
-            <span className="gradient-text">How they work together</span>{" "}
-            matters more.
+            <span className="gradient-text">Connected capabilities</span>{" "}
+            that move work forward.
           </h2>
 
           <p className="section-copy mx-auto">
@@ -119,13 +119,13 @@ export default function Services() {
                   transition={{
                     duration: 0.25,
                   }}
-                  className="glass-card group relative h-full overflow-hidden rounded-3xl p-7"
+                  className="premium-panel group relative h-full overflow-hidden rounded-3xl p-7"
                 >
                   <div className="absolute right-5 top-3 text-6xl font-black text-slate-900/[0.035] dark:text-white/[0.035]">
                     {service.number}
                   </div>
 
-                  <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-violet-500 to-pink-500 text-white shadow-lg shadow-violet-500/20 transition group-hover:rotate-6 group-hover:scale-110">
+                  <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-violet-500 to-cyan-400 text-white shadow-lg shadow-violet-500/20 transition group-hover:rotate-6 group-hover:scale-110">
                     <Icon className="h-5 w-5" />
                   </span>
 
@@ -143,7 +143,7 @@ export default function Services() {
         </div>
 
         <Reveal delay={0.15} className="mt-12">
-          <div className="marquee-container py-3">
+          <div className="marquee-container py-3" aria-label="Technologies and tools">
             <div className="marquee-track gap-4 pr-4">
               {[...technologies, ...technologies].map((technology, index) => (
                 <motion.div
@@ -152,7 +152,7 @@ export default function Services() {
                     y: -6,
                     scale: 1.02,
                   }}
-                  className="glass-card flex h-28 w-36 shrink-0 flex-col items-center justify-center rounded-2xl px-4"
+                  className="premium-panel flex h-28 w-36 shrink-0 flex-col items-center justify-center rounded-2xl px-4"
                 >
                   <Image
                     src={technology.icon}

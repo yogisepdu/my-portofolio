@@ -34,7 +34,7 @@ export default function Hero() {
   return (
     <section
       id="home"
-      className=" relative flex min-h-screen items-center overflow-hidden px-4 pb-20 pt-32 sm:px-6 lg:pt-24 "
+      className="relative flex min-h-[92svh] items-center overflow-hidden px-4 pb-24 pt-32 sm:px-6 lg:min-h-screen lg:pt-28"
     >
       <div aria-hidden="true" className=" soft-glow -left-40 top-20 " />
 
@@ -43,7 +43,7 @@ export default function Hero() {
         className=" soft-glow -right-36 bottom-12 !bg-[radial-gradient(circle,rgba(255,79,154,0.17),transparent_66%)] "
       />
 
-      <div className=" mx-auto grid w-full max-w-6xl items-center gap-14 lg:grid-cols-[1.1fr_0.9fr] lg:gap-10 ">
+      <div className="mx-auto grid w-full max-w-6xl items-center gap-14 lg:grid-cols-[1.08fr_0.92fr] lg:gap-14">
         <div className=" relative z-10 text-center lg:text-left ">
           <motion.div
             variants={reveal}
@@ -57,7 +57,7 @@ export default function Hero() {
 
               <span className=" relative inline-flex h-2 w-2 rounded-full bg-emerald-500 " />
             </span>
-            Available for collaboration
+            Open to collaboration
           </motion.div>
 
           <motion.p
@@ -75,10 +75,10 @@ export default function Hero() {
             initial="hidden"
             animate="visible"
             custom={2.55}
-            className=" text-balance text-5xl font-black leading-[0.98] tracking-[-0.055em] sm:text-6xl lg:text-7xl "
+            className="max-w-3xl text-balance text-5xl font-black leading-[0.98] tracking-[-0.06em] sm:text-6xl lg:text-[5.15rem]"
           >
-            I build digital experiences that feel{" "}
-            <span className="gradient-text">clear and alive.</span>
+            I turn ideas into{" "}
+            <span className="gradient-text"> useful digital products.</span>
           </motion.h1>
 
           <motion.p
@@ -88,9 +88,7 @@ export default function Hero() {
             custom={2.65}
             className=" mx-auto mt-7 max-w-2xl text-base leading-8 text-slate-600 sm:text-lg lg:mx-0 dark:text-slate-300 "
           >
-            A web developer focused on responsive interfaces, reliable backends,
-            and thoughtful interactions using Laravel, JavaScript, React, and
-            Next.js.
+            I build responsive web applications and practical digital systems, combining thoughtful interfaces with dependable backend solutions using Laravel, JavaScript, React, and Next.js.
           </motion.p>
 
           <motion.div
@@ -152,13 +150,13 @@ export default function Hero() {
             duration: 1,
             ease: [0.22, 1, 0.36, 1],
           }}
-          className=" relative mx-auto w-full max-w-[460px] "
+          className="relative mx-auto w-full max-w-[440px] lg:mr-4"
         >
-          <div className=" absolute inset-5 rounded-[3rem] bg-gradient-to-br from-violet-500/30 via-pink-500/20 to-cyan-400/30 blur-3xl " />
+          <div className="absolute inset-8 rounded-[3rem] bg-gradient-to-br from-violet-500/25 via-fuchsia-500/15 to-cyan-400/25 blur-3xl" />
 
           <motion.div
             aria-hidden="true"
-            className=" absolute inset-[-16px] rounded-[3.4rem] border border-dashed border-violet-500/30 "
+            className="absolute inset-[-13px] rounded-[3rem] border border-dashed border-violet-500/25"
             animate={{
               rotate: 360,
             }}
@@ -169,8 +167,8 @@ export default function Hero() {
             }}
           />
 
-          <div className=" glass-card relative overflow-hidden rounded-[2.8rem] p-3 ">
-            <div className=" relative aspect-[4/5] overflow-hidden rounded-[2.2rem] bg-slate-200 dark:bg-slate-800 ">
+          <div className="glass-card relative overflow-hidden rounded-[2.4rem] p-2.5 shadow-[0_35px_100px_rgba(50,35,120,0.18)]">
+            <div className="relative aspect-[4/5] overflow-hidden rounded-[1.95rem] bg-slate-200 dark:bg-slate-800">
               <Image
                 src="/profil.jpg"
                 alt="Yogi Sepdu Dehiya"

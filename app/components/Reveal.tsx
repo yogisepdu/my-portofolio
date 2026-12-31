@@ -1,6 +1,6 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import type { ReactNode } from "react";
 
 type Direction = "up" | "down" | "left" | "right" | "none";
@@ -29,14 +29,11 @@ export default function Reveal({
   amount = 0.18,
 }: RevealProps) {
   const offset = offsets[direction];
+  const prefersReducedMotion = useReducedMotion();
 
   return (
     <motion.div
-      initial={{
-        opacity: 0,
-        x: offset.x,
-        y: offset.y,
-      }}
+      initial={prefersReducedMotion ? false : { opacity: 0, x: offset.x, y: offset.y }}
       whileInView={{
         opacity: 1,
         x: 0,
@@ -47,8 +44,8 @@ export default function Reveal({
         amount,
       }}
       transition={{
-        duration: 0.72,
-        delay,
+        duration: prefersReducedMotion ? 0 : 0.58,
+        delay: prefersReducedMotion ? 0 : delay,
         ease: [0.22, 1, 0.36, 1],
       }}
       className={className}
